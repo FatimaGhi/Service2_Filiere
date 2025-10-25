@@ -28,9 +28,9 @@ public class FiliereServiceImp implements FiliereService {
     @Override
     public ResponseDTO GetOneFilier(Long id) {
         if(!filierRepo.existsById(id))
-             throw CustomResponseExecption.ResourceNotFound(" this "+ id +"Not found ");
+             throw CustomResponseExecption.ResourceNotFound(" this id =  "+ id +" Not found ");
 
-        Filiere filiere = filierRepo.findById(id).orElseThrow();
+        Filiere filiere = filierRepo.findById(id).orElseThrow(() ->  CustomResponseExecption.ResourceNotFound(" this id =  "+ id +" Not found in filiere") );
         return filiereMapper.FiliereToDto(filiere);
     }
 
@@ -57,14 +57,14 @@ public class FiliereServiceImp implements FiliereService {
     @Override
     public void DeleteFiliere(Long id) {
         if(!filierRepo.existsById(id))
-            throw  CustomResponseExecption.ResourceNotFound(" this "+ id+ "Not found ");
+            throw  CustomResponseExecption.ResourceNotFound(" this  id = "+ id+ " Not found ");
         filierRepo.deleteById(id);
     }
 
     @Override
     public ResponseDTO UpdateFiliere(Long id, RequestDTO requestDTO) {
         if(!filierRepo.existsById(id))
-            throw  CustomResponseExecption.ResourceNotFound(" this "+ id + "Not found ");
+            throw  CustomResponseExecption.ResourceNotFound(" this id =  "+ id + " Not found ");
 
         Filiere filiere = filierRepo.findById(id).orElseThrow();
         filiere.setCode(requestDTO.getCode());
