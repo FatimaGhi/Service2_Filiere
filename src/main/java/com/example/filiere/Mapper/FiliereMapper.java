@@ -15,7 +15,7 @@ public class FiliereMapper {
         BeanUtils.copyProperties(requestDTO,filiere);
         return filiere;
     }
-    public RequestDTO FiliereToDto(Filiere filiere){
+    public ResponseDTO FiliereToDto(Filiere filiere){
         ResponseDTO responseDTO = new ResponseDTO();
         BeanUtils.copyProperties(filiere,responseDTO);
         return responseDTO;
